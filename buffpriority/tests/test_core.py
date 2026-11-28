@@ -16,7 +16,7 @@ def _b():
 
 CASES = [
     ("empty", lambda: _b().value() == 1.0),
-    ("apply", lambda: (_b().apply('a', 'g1', 1, 0.5), _b().value())[1] == 0.5),
+    ("apply", lambda: (lambda b: (b.apply('a', 'g1', 1, 0.5), b.value())[1] == 0.5)(_b())),
     ("mutex", lambda: (lambda b: (b.apply('a', 'g', 1, 0.5), b.apply('c', 'g', 2, 0.8), b.value())[2] == 0.8)(_b())),
     ("keep_high", lambda: (lambda b: (b.apply('a', 'g', 2, 0.5), b.apply('c', 'g', 1, 0.8), b.value())[2] == 0.5)(_b())),
     ("cross_group", lambda: (lambda b: (b.apply('a', 'g1', 1, 0.5), b.apply('b', 'g2', 1, 0.5), b.value())[2] == 0.25)(_b())),
